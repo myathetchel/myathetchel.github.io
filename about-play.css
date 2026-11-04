@@ -1,0 +1,63 @@
+/* An open, playful little world. */
+.about-section{row-gap:28px}
+.globe-map.journey-map{background:transparent;border:0;border-radius:0;padding:15px 0 0;overflow:visible}
+.globe-map .journey-heading{padding-bottom:5px}
+.globe-map .journey-heading>p{font-size:25px}
+.globe-layout{grid-template-columns:1.1fr .9fr;gap:55px}
+.globe-collage{position:relative;min-width:0;padding-top:210px;max-width:590px;width:100%;justify-self:center}
+.globe-collage .globe-stage{max-width:510px;margin:0 auto}
+.globe-collage .photo-sticker-wrap{position:absolute;z-index:4;left:50%;top:5px;transform:translateX(-50%);display:block;width:128px;min-height:0;margin:0;perspective:700px}
+.globe-collage .photo-sticker{width:128px;filter:drop-shadow(0 6px 6px #342d2312)}
+.globe-collage .photo-sticker-note{position:absolute;top:65px;left:145px;width:110px;font-size:22px;line-height:1.1;transform:rotate(7deg);pointer-events:none}
+.globe-collage .photo-sticker-note>span{font-size:24px;left:-18px;bottom:-24px}
+.hobby-sticker{position:absolute;z-index:5;width:100px;padding:0;touch-action:none;user-select:none;cursor:grab;transform:translate(var(--hobby-x,0px),var(--hobby-y,0px)) rotate(var(--tilt,0deg));filter:drop-shadow(2px 5px 2px #342d2314);transition:filter .2s;isolation:isolate}
+.hobby-sticker:active{cursor:grabbing}
+.hobby-sticker img{width:100%;height:auto;pointer-events:none;transition:transform .25s}
+.hobby-sticker:hover img,.hobby-sticker:focus-visible img{transform:translateY(-7px) rotate(5deg) scale(1.07)}
+.hobby-sticker.is-dragging{z-index:8;filter:drop-shadow(4px 12px 6px #342d2320)}
+.hobby-sticker span{display:block;width:max-content;max-width:110px;margin:-5px auto 0;padding:2px 9px 3px;background:#fffdf4;border-radius:9px;font:italic 14px/1.3 var(--display);color:var(--olive);pointer-events:none}
+.hobby-camera{top:150px;left:0;--tilt:-14deg}
+.hobby-travel{top:205px;right:-7px;--tilt:13deg}
+.hobby-makeup{top:360px;left:-15px;--tilt:-12deg;width:92px}
+.hobby-headphones{top:420px;right:-5px;--tilt:12deg;width:94px}
+.hobby-painting{bottom:76px;left:17%;--tilt:-15deg;width:91px}
+.hobby-caption{position:relative;z-index:1;text-align:center;font:italic 20px/1.5 var(--display);color:var(--olive);margin-top:15px;min-height:59px}
+.hobby-caption span{font:10px/1.6 var(--sans);color:var(--muted);display:block;margin-top:3px}
+.hobby-reset{display:block;margin:8px auto 0;font-size:9px;color:var(--olive);border-bottom:1px dotted #a9b08d;padding:3px 0}
+.globe-story{padding-top:110px}
+.globe-stops{display:flex;flex-wrap:wrap;gap:9px}
+.globe-stops button{border-radius:30px;padding:11px 16px;gap:8px;font-size:11px;background:#edeede66}
+.globe-stops button small{display:none}
+.globe-stops button[aria-pressed=true]{background:var(--sage);border-color:#aab98a}
+.globe-story .journey-detail>p{min-height:0}
+.globe-footer{margin-top:25px}
+@media(max-width:1100px){.globe-layout{gap:30px}.hobby-sticker{width:84px}.hobby-camera{top:165px}.hobby-makeup{top:325px;left:-5px}.hobby-headphones{top:375px;right:-4px}.hobby-painting{bottom:85px}.globe-collage .photo-sticker-note{font-size:19px;left:132px;width:90px}}
+@media(max-width:680px){.globe-map.journey-map{padding:15px 0 0}.globe-layout{grid-template-columns:1fr;gap:20px}.globe-map .journey-heading>span{max-width:none}.globe-collage{padding-top:190px;max-width:440px;margin-top:15px}.globe-collage .photo-sticker-wrap{width:112px;top:5px}.globe-collage .photo-sticker{width:112px}.globe-collage .photo-sticker-note{font-size:18px;left:120px;top:62px;width:80px}.globe-collage .globe-stage{max-width:380px}.hobby-sticker{width:77px}.hobby-camera{top:155px;left:0}.hobby-travel{top:195px;right:0}.hobby-makeup{top:300px;left:-8px}.hobby-headphones{top:350px;right:-4px}.hobby-painting{bottom:76px;left:14%;width:73px}.hobby-caption{font-size:19px;margin-top:16px}.globe-story{padding:10px 0 0}.globe-story .journey-detail>p{min-height:0}.globe-stops{margin-top:20px}.globe-stops button{font-size:10px;padding:10px 13px}.globe-footer{margin-top:20px}}
+@media(max-width:380px){.hobby-sticker{width:65px}.hobby-headphones{top:325px}.hobby-painting{width:64px}.globe-collage .photo-sticker-note{font-size:16px;left:112px;width:65px}}
+@media(prefers-reduced-motion:reduce){.hobby-sticker img{transition:none}.hobby-sticker:hover img,.hobby-sticker:focus-visible img{transform:none}}
+.motion-off .hobby-sticker:hover img,.motion-off .hobby-sticker:focus-visible img{transform:none}
+
+/* Pastel illustrated die-cut stickers, with no visible name labels. */
+.hobby-food{bottom:89px;right:18%;--tilt:14deg;width:85px}
+.hobby-sticker{filter:drop-shadow(1px 3px 1px #342d2318)}
+.hobby-caption{font:10px/1.7 var(--sans);min-height:17px;margin-top:15px;color:var(--muted)}
+@media(max-width:1100px){.hobby-food{width:78px;right:12%;bottom:82px}}
+@media(max-width:680px){.hobby-food{width:70px;right:13%;bottom:75px}.hobby-caption{font-size:9px}}
+@media(max-width:380px){.hobby-food{width:62px;right:10%}}
+
+/* Brief, non-blocking click surprises in the same die-cut sticker palette. */
+.hobby-effects{position:absolute;inset:0;z-index:9;pointer-events:none}
+.hobby-effect{position:absolute;width:96px;height:90px;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(1px 5px 3px #342d231c)}
+.hobby-effect svg{width:100%;height:100%;overflow:visible}
+.hobby-effect.is-animated{animation:hobby-pop var(--effect-duration,1700ms) both}
+.hobby-travel.is-playing{z-index:10}
+.hobby-effect-travel{width:108px;height:101px;opacity:1}
+.hobby-effect-travel.is-animated{animation:hobby-smoke var(--effect-duration,1700ms) both}
+.hobby-effect-camera.is-animated:after{content:"";position:absolute;right:10%;top:10%;width:14px;height:14px;background:#fffdf4;border-radius:50%;box-shadow:0 0 12px 8px #fffdf4aa;animation:hobby-flash 350ms ease-out both}
+.hobby-effect-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@keyframes hobby-pop{0%{opacity:1;transform:translate(-50%,-30%) rotate(-12deg) scale(.72)}18%,70%{opacity:1;transform:translate(-50%,-50%) rotate(4deg) scale(1)}85%{opacity:1;transform:translate(-50%,-53%) rotate(-2deg) scale(1)}100%{opacity:0;transform:translate(-50%,-63%) rotate(3deg) scale(.9)}}
+@keyframes hobby-smoke{0%{opacity:1;transform:translate(-35%,-45%) rotate(-8deg) scale(.65)}25%,50%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}75%{opacity:.8;transform:translate(-65%,-55%) rotate(-12deg) scale(1.08)}100%{opacity:0;transform:translate(-80%,-65%) rotate(-15deg) scale(1.16)}}
+@keyframes hobby-flash{0%{opacity:0;transform:scale(.2)}30%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.3)}}
+@media(max-width:680px){.hobby-effect{width:82px;height:77px}.hobby-effect-travel{width:94px;height:88px}}
+@media(prefers-reduced-motion:reduce){.hobby-effect.is-animated,.hobby-effect-travel.is-animated{animation:none}.hobby-effect-camera.is-animated:after{display:none}}
+.motion-off .hobby-effect.is-animated{animation:none}.motion-off .hobby-effect-camera:after{display:none}

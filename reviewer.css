@@ -1,0 +1,35 @@
+/* A quick route from role fit to evidence, within the existing visual system. */
+.original-hero h1{max-width:14ch;font-size:clamp(3.2rem,5.5vw,5.4rem);line-height:1.08}
+.original-hero h1 em{font-size:.93em}
+.original-hero .hero-intro{max-width:490px;font-size:16px;line-height:1.8}
+.project-copy h3{font-size:clamp(29px,3vw,43px);line-height:1.18;letter-spacing:-1.4px;margin-top:36px}
+.project-copy h3 em{font-size:.88em}
+.project-copy .project-name{font-size:11px;color:var(--olive);margin-bottom:14px}
+.site-header nav{gap:25px}
+.study-brief{margin-top:28px;border-block:1px solid #d4d7c3;padding:22px 0 8px}
+.study-brief>.eyebrow{font-size:9px;color:var(--olive);margin-bottom:18px}
+.study-brief dl{display:grid;grid-template-columns:1fr 1fr;gap:22px 30px;margin:0 0 18px}
+.study-brief dt{font-size:10px;font-weight:600;color:var(--olive);margin-bottom:7px}
+.study-brief dd{margin:0;font-size:14px;line-height:1.75;color:#5d594e}
+.study-details{margin-top:16px}.study-details summary{cursor:pointer;font-size:11px;color:var(--olive);padding:7px 0}.study-details .study-meta{margin-top:12px}
+.evidence-notes{list-style:none;padding:0!important;display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:18px 0 0;max-width:none!important}
+.evidence-notes li{display:flex;gap:11px;margin:0!important;padding:0!important;font-size:12px;line-height:1.7}
+.evidence-notes li>span{display:grid;place-items:center;flex-shrink:0;width:24px;height:24px;border:1px solid #b4bd97;border-radius:50%;background:#e8ecd7;font-size:10px;color:var(--olive)}
+.evidence-notes strong{font-size:12px;font-weight:600;color:var(--olive)}
+.study-section .evidence-notes p,.evidence-notes p{font:12px/1.75 var(--sans);margin:5px 0 0;color:#6b6557}
+@media(max-width:900px){.site-header nav{gap:17px}.study-brief dd{font-size:13px}}
+@media(max-width:680px){.original-hero h1{font-size:clamp(3rem,11.5vw,4.7rem);max-width:15ch}.original-hero h1 em{font-size:.93em}.original-hero .hero-intro{font-size:15px}.site-header nav{gap:15px}.site-header nav a:nth-child(2){display:none}.project-copy h3{font-size:34px}.study-brief dl,.evidence-notes{grid-template-columns:1fr}.study-brief dl{gap:18px}.study-brief dd{font-size:13px}.evidence-notes{gap:14px}}
+
+/* A light glass navigation and a closer transition into selected work. */
+.site-header{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:min(1472px,calc(100% - 48px));height:76px;padding:0 28px;margin:0;background:rgba(247,243,233,.6);border:1px solid rgba(255,253,247,.8);border-radius:24px;box-shadow:0 6px 28px #342d2307,inset 0 1px 0 #ffffff80;-webkit-backdrop-filter:blur(18px) saturate(130%);backdrop-filter:blur(18px) saturate(130%)}
+.original-hero{padding-top:108px;min-height:0}
+.original-hero .hero-inner{min-height:0;padding-block:clamp(64px,6vw,88px) 64px}
+.original-hero .character-scene{min-height:clamp(460px,40vw,560px)}
+.original-hero .character-figure{height:100%;object-fit:contain;object-position:center bottom;bottom:0}
+.work-section{margin-top:0;padding-top:64px}
+.site-footer{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.site-footer>span{margin-right:auto}
+.site-footer>a{grid-column:auto;grid-row:auto;text-align:left;white-space:nowrap}
+@media(max-width:960px){.original-hero .hero-inner{row-gap:24px}.original-hero .character-scene{min-height:460px}}
+@media(max-width:680px){.site-header{top:12px;width:calc(100% - 24px);height:66px;padding:0 16px;border-radius:20px}.original-hero{padding-top:94px}.original-hero .hero-inner{padding-block:40px 36px;row-gap:22px}.original-hero .character-scene{min-height:380px}.work-section{margin-top:0;padding-top:44px}.site-footer{gap:16px;font-size:9px}}
+@media(max-width:480px){.original-hero .character-scene{min-height:340px}}
