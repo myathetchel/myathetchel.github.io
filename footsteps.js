@@ -1,12 +1,15 @@
 'use strict';
 (()=>{
- const $=id=>document.getElementById(id),hero=$('footprint-hero'),canvas=$('footprint-canvas');
+ const $=id=>document.getElementById(id),hero=$('about'),canvas=$('footprint-canvas');
  if(!hero||!canvas)return;
  const ctx=canvas.getContext('2d');if(!ctx)return;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'),clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),lerp=(a,b,t)=>a+(b-a)*t;
- let w=0,h=0,dpr=1,agent={x:0,y:0,angle:0,step:0,side:1},prints=[],target=null,lastPointer=0,paused=reduced.matches,visible=true,last=0,freeTick=0,returning=false;
+ let w=0,h=0,dpr=1,viewY=0,agent={x:0,y:0,angle:0,step:0,side:1},prints=[],target=null,lastPointer=0,paused=reduced.matches,visible=true,last=0,freeTick=0,returning=false;
  // An invisible strolling motion: no roads, guide lines, pins, or cursor marker.
- const loop=t=>({x:w*(.50+.43*Math.cos(t)),y:h*(w<550?.28:.43)+(w<550?Math.min(h*.06,55):h*.14)*Math.sin(t*1.05+.75)});
+ // The roaming band follows the visible part of the full About section as it scrolls.
+ function updateView(){const r=hero.getBoundingClientRect(),band=Math.min(h*.34,innerHeight*.26);viewY=clamp(innerHeight*.52-r.top,band+24,Math.max(band+24,h-band-24))}
+ const loop=t=>({x:w*(.50+.43*Math.cos(t)),y:viewY+Math.min(h*.34,innerHeight*.26)*Math.sin(t+.75)});
+ addEventListener('scroll',updateView,{passive:true});
  function print(x,y,angle,time){prints.push({x,y,angle,side:agent.side,time});agent.side*=-1;if(prints.length>95)prints.shift()}
  function scale(){return w<500?1.08:w<900?1.42:1.65}
  function shoe(p,alpha){const z=scale();ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.translate(0,p.side*6.6*z);ctx.rotate(p.side*.12);ctx.scale(z,z);
@@ -25,7 +28,7 @@
   for(let k=gap-agent.step;k<=advance;k+=gap){let f=k/advance;print(lerp(agent.x,nx,f),lerp(agent.y,ny,f),agent.angle,t)}
   agent.step=(agent.step+advance)%gap;agent.x=nx;agent.y=ny
  }
- function size(){const r=hero.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+ function size(){const r=hero.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);updateView();
   const now=performance.now();prints=[];freeTick=.58;const p=loop(freeTick),before=loop(freeTick-.02);agent={x:p.x,y:p.y,angle:Math.atan2(p.y-before.y,p.x-before.x),step:0,side:1};target=null;returning=false;
   // Seed the scene with an already-walking trail so it is never empty at first paint.
   let count=w<500?12:20;for(let i=count-1;i>=0;i--){let a=freeTick-i*.075,point=loop(a),prev=loop(a-.015);print(point.x,point.y,Math.atan2(point.y-prev.y,point.x-prev.x),now-i*200)}
