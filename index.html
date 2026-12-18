@@ -45,7 +45,35 @@
             <div class="scene-label scene-label-top" aria-hidden="true"><span></span> THINK · DESIGN · BUILD</div>
             <div class="design-chip chip-design" aria-hidden="true"><span><svg class="figma-design-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h24v7H11v15H4zM11 5v7M17 5v4M23 5v4M4 12h7M4 18h4M4 23h4"/><path d="m16.1 15.3 11.2 5.1-5.1 1.3-2.1 5.2z" fill="currentColor" stroke="none"/></svg></span><div>Design<small>Clarity &amp; craft</small></div></div>
             <div class="design-chip chip-code" aria-hidden="true"><span>&lt;/&gt;</span><div>Engineering<small>Components &amp; code</small></div></div>
-            <img class="character-figure" width="1086" height="1448" src="assets/mya-cartoon-v5.webp" alt="Cartoon portrait of Mya seated cross-legged, thinking while working on a laptop" data-character>
+            <svg class="character-figure" width="1086" height="1448" viewBox="0 0 1086 1448" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Cartoon portrait of Mya seated cross-legged, thinking while working on a laptop" data-character>
+              <defs>
+                <clipPath id="mya-eye-left"><path d="M417.8 289 C418.8 280.4 425 271.4 434.6 270.9 C448.3 270.2 461.4 288.5 464.5 309.2 C449.8 309.4 437 308 428.5 304.4 C421.1 301 417.8 295.7 417.8 289Z"/></clipPath>
+                <clipPath id="mya-eye-right"><path d="M512.7 317.8 C516.5 307.5 523.5 295.2 534.6 289.4 C545 284 558.1 291.9 565 300.6 C570.9 307 573.8 312.9 574.1 316 C568.6 323.6 561.3 325 549.5 324.5 C535.5 324 523.2 321 512.7 317.8Z"/></clipPath>
+                <linearGradient id="mya-sclera" x1="0" y1="0" x2=".14" y2="1">
+                  <stop offset="0" stop-color="#a69684"/><stop offset=".23" stop-color="#e6d7c1"/><stop offset=".56" stop-color="#f8efdd"/><stop offset="1" stop-color="#f6e9d4"/>
+                </linearGradient>
+                <radialGradient id="mya-iris" cx=".44" cy=".64" r=".66">
+                  <stop offset="0" stop-color="#513b31"/><stop offset=".65" stop-color="#3f2a23"/><stop offset=".92" stop-color="#28201c"/><stop offset="1" stop-color="#1b1714"/>
+                </radialGradient>
+                <g id="mya-iris-art" transform="rotate(19)">
+                  <ellipse rx="13.15" ry="17.8" fill="url(#mya-iris)" stroke="#221a16" stroke-width="1.15"/>
+                  <ellipse cx="-1.2" cy="-2.5" rx="7.6" ry="11.7" fill="#191512"/>
+                  <ellipse cx="-3.2" cy="-7" rx="2.25" ry="1.7" fill="#fff7e8" transform="rotate(-14 -3.2 -7)"/>
+                  <ellipse cx="9" cy="-1.2" rx="1.35" ry="1" fill="#f7e8d2" opacity=".82"/>
+                </g>
+              </defs>
+              <image href="assets/mya-cartoon-v5.webp" width="1086" height="1448"/>
+              <g class="eye-animation" aria-hidden="true">
+                <g clip-path="url(#mya-eye-left)">
+                  <rect x="415" y="268" width="52" height="44" fill="url(#mya-sclera)"/>
+                  <g data-iris="left" transform="translate(430.8 286)"><use href="#mya-iris-art"/></g>
+                </g>
+                <g clip-path="url(#mya-eye-right)">
+                  <rect x="510" y="285" width="66" height="42" fill="url(#mya-sclera)"/>
+                  <g data-iris="right" transform="translate(529.2 302) scale(1.09 1)"><use href="#mya-iris-art"/></g>
+                </g>
+              </g>
+            </svg>
             <span class="scene-scale" aria-hidden="true">DESIGN IN MOTION</span>
           </div>
         </div>
