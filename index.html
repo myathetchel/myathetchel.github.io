@@ -50,16 +50,17 @@
                 <clipPath id="mya-eye-left"><path d="M417.8 289 C418.8 280.4 425 271.4 434.6 270.9 C448.3 270.2 461.4 288.5 464.5 309.2 C449.8 309.4 437 308 428.5 304.4 C421.1 301 417.8 295.7 417.8 289Z"/></clipPath>
                 <clipPath id="mya-eye-right"><path d="M512.7 317.8 C516.5 307.5 523.5 295.2 534.6 289.4 C545 284 558.1 291.9 565 300.6 C570.9 307 573.8 312.9 574.1 316 C568.6 323.6 561.3 325 549.5 324.5 C535.5 324 523.2 321 512.7 317.8Z"/></clipPath>
                 <linearGradient id="mya-sclera" x1="0" y1="0" x2=".14" y2="1">
-                  <stop offset="0" stop-color="#a69684"/><stop offset=".23" stop-color="#e6d7c1"/><stop offset=".56" stop-color="#f8efdd"/><stop offset="1" stop-color="#f6e9d4"/>
+                  <stop offset="0" stop-color="#a79785"/><stop offset=".18" stop-color="#dfcfb8"/><stop offset=".49" stop-color="#f7ebd6"/><stop offset="1" stop-color="#f3e5ce"/>
                 </linearGradient>
+                <linearGradient id="mya-lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b97a53"/><stop offset=".5" stop-color="#e5a06c"/><stop offset="1" stop-color="#f2b280"/></linearGradient>
                 <radialGradient id="mya-iris" cx=".44" cy=".64" r=".66">
                   <stop offset="0" stop-color="#513b31"/><stop offset=".65" stop-color="#3f2a23"/><stop offset=".92" stop-color="#28201c"/><stop offset="1" stop-color="#1b1714"/>
                 </radialGradient>
                 <g id="mya-iris-art" transform="rotate(19)">
-                  <ellipse rx="13.15" ry="17.8" fill="url(#mya-iris)" stroke="#221a16" stroke-width="1.15"/>
-                  <ellipse cx="-1.2" cy="-2.5" rx="7.6" ry="11.7" fill="#191512"/>
-                  <ellipse cx="-3.2" cy="-7" rx="2.25" ry="1.7" fill="#fff7e8" transform="rotate(-14 -3.2 -7)"/>
-                  <ellipse cx="9" cy="-1.2" rx="1.35" ry="1" fill="#f7e8d2" opacity=".82"/>
+                  <ellipse rx="14.1" ry="19.2" fill="url(#mya-iris)" stroke="#221a16" stroke-width="1.25"/>
+                  <ellipse cx="-1.2" cy="-3.1" rx="8.1" ry="12.8" fill="#191512"/>
+                  <ellipse cx="-3.6" cy="-7.5" rx="2.25" ry="1.65" fill="#fff7e8" transform="rotate(-14 -3.6 -7.5)"/>
+                  <ellipse cx="9.7" cy="-1.2" rx="1.2" ry=".9" fill="#f7e8d2" opacity=".82"/>
                 </g>
               </defs>
               <image href="assets/mya-cartoon-v5.webp" width="1086" height="1448"/>
@@ -67,10 +68,12 @@
                 <g clip-path="url(#mya-eye-left)">
                   <rect x="415" y="268" width="52" height="44" fill="url(#mya-sclera)"/>
                   <g data-iris="left" transform="translate(430.8 286)"><use href="#mya-iris-art"/></g>
+                  <g data-blink="left" opacity="0"><path data-lid-fill fill="url(#mya-lid)"/><path data-lid-line fill="none" stroke="#37241d" stroke-width="2.4" stroke-linecap="round"/></g>
                 </g>
                 <g clip-path="url(#mya-eye-right)">
                   <rect x="510" y="285" width="66" height="42" fill="url(#mya-sclera)"/>
                   <g data-iris="right" transform="translate(529.2 302) scale(1.09 1)"><use href="#mya-iris-art"/></g>
+                  <g data-blink="right" opacity="0"><path data-lid-fill fill="url(#mya-lid)"/><path data-lid-line fill="none" stroke="#37241d" stroke-width="2.7" stroke-linecap="round"/></g>
                 </g>
               </g>
             </svg>
